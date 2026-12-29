@@ -118,8 +118,8 @@ occlusion on). No texture was replaced or upscaled: the materials are built from
 ### Metroid Prime Trilogy (optional add-on)
 
 To play the Metroid Prime 3 of *Metroid Prime Trilogy* (USA), also download the add-on from the **same release**:
-`Corruption_3-PC-vX.Y.Z-Trilogy-addon-win64.zip` on Windows or `Corruption_3-PC-vX.Y.Z-Trilogy-addon-linux-x86_64.tar.gz`
-on Linux, and extract it into the same folder, next to `Corruption_3 PC.exe` (on Linux:
+`Corruption_3-PC-vX.Y.Z-win64-Trilogy-addon.zip` on Windows or `Corruption_3-PC-vX.Y.Z-linux-x86_64-Trilogy-addon.tar.gz`
+on Linux (up to v0.1.8 the names end in `-Trilogy-addon-win64.zip` and `-Trilogy-addon-linux-x86_64.tar.gz`), and extract it into the same folder, next to `Corruption_3 PC.exe` (on Linux:
 `tar -xzf <add-on>.tar.gz -C <your folder> --strip-components=1`). It only adds two files,
 `Corruption_3 Trilogy Menu` and `Corruption_3 Trilogy MP3` (`.exe` on Windows), which use the main folder's files,
 settings and saves. Then start `Corruption_3 PC.exe` as usual and pick
@@ -144,6 +144,30 @@ Unzip the new release **over the same folder** and overwrite when asked. If you 
 add-on over the folder too, after the main archive (both must be the same version; the update notice reminds you).
 The zips never contain `UserData`, so your saves, settings, key bindings and the remembered disc image path are kept. Nothing else is needed; only the shaders
 that changed are compiled again on the next start.
+
+## RecompLauncher
+
+The port is listed on [RecompLauncher](https://recomplauncher.com/game/corruption-3-pc), a community launcher that
+installs and updates PC recomps. From v0.1.9 every main archive (Windows and Linux) contains a `recomplauncher.json`
+next to the executable, so the launcher can:
+
+- ask for your **own** Metroid Prime 3: Corruption (USA) disc image (`.iso` or `.rvz`, game ID `RM3E01`) and start the
+  port with `--iso "<your image>"`. Your `Config.toml` is not touched and the image is only ever read;
+- back up your **saves** (only `UserData/NAND/title/00010000/524d3345` and `52334d45`; never `Config.toml` or the
+  RetroAchievements login);
+- open the saves, logs and F12 bug report folders.
+
+When the launcher starts the game, the port's own update notice is off: the launcher handles updates. The launcher's
+ReShade "looks" are turned off for this game, because the port has its own image effects and, on Windows, its own
+ReShade (**F1 > Effects**).
+
+The launcher installs the **main archive** only. For the Trilogy add-on, extract it yourself into the folder where the
+launcher installed the game, as described above, and keep both of the same version. This is also why the add-on archives
+are named `...-win64-Trilogy-addon.zip` and `...-linux-x86_64-Trilogy-addon.tar.gz` from v0.1.9 (before:
+`...-Trilogy-addon-win64.zip`): with the old names the launcher could install the add-on instead of the game.
+
+RecompLauncher is a third-party project; this port does not depend on it. Report launcher problems to them and port
+problems here.
 
 ## Controls
 

@@ -5,6 +5,78 @@ Versions follow `MAJOR.MINOR.PATCH`. Each release on GitHub is tagged `vMAJOR.MI
 (`-linux-x86_64.tar.gz`) and, for each platform, the optional Metroid Prime Trilogy add-on of the same version. The version is also shown at the bottom of the
 F1 panel and in the executable's file properties.
 
+## v0.1.9 - in development - CPU improvements for the Trilogy add-on and two native 120 FPS fixes
+
+**Not released yet:** the latest version you can download is v0.1.8. The archives below will be on the Releases page when v0.1.9 is published.
+
+### Downloads
+
+| | Main archive: Metroid Prime 3: Corruption (USA) | Optional add-on: Metroid Prime Trilogy (USA) |
+|---|---|---|
+| Windows | `Corruption_3-PC-v0.1.9-win64.zip` | `Corruption_3-PC-v0.1.9-win64-Trilogy-addon.zip` |
+| Linux x86_64 | `Corruption_3-PC-v0.1.9-linux-x86_64.tar.gz` | `Corruption_3-PC-v0.1.9-linux-x86_64-Trilogy-addon.tar.gz` |
+
+Update both archives together if you use the add-on: the main archive and the add-on must be of the same version.
+**The add-on archives have a new name** from this version: `-Trilogy-addon` now comes after the platform (see "RecompLauncher" below).
+
+### Highlights
+
+- **The Trilogy add-on gets the CPU improvements to the recompiled code** that v0.1.8 brought to the original
+  Corruption disc, as announced. Only Metroid Prime 3 played from the Trilogy disc gets them; the Trilogy menu does not need them.
+- **Native 120 FPS:** sparkles from the shooting-range targets no longer linger, and the targets no longer get stuck in mid-air.
+- **RecompLauncher support:** the main archives now contain a `recomplauncher.json`, so
+  [RecompLauncher](https://recomplauncher.com/game/corruption-3-pc) can start the port with your own disc image and back up
+  your saves.
+
+### RecompLauncher
+
+- `recomplauncher.json` next to the executable in both main archives (Windows and Linux). It asks for your Metroid Prime 3:
+  Corruption (USA) image (`.iso` or `.rvz`, `RM3E01`), starts the port with `--iso`, backs up only the two save folders in
+  `UserData/NAND` and adds buttons for the saves, logs and bug report folders. It never touches `Config.toml`.
+- When RecompLauncher starts the game (`RECOMPLAUNCHER=1`), the port's update notice is off: the launcher handles updates.
+- The launcher's ReShade "looks" are off for this game: the port has its own effects and, on Windows, its own ReShade.
+- **Add-on renamed:** `Corruption_3-PC-vX.Y.Z-win64-Trilogy-addon.zip` and `Corruption_3-PC-vX.Y.Z-linux-x86_64-Trilogy-addon.tar.gz`
+  (before: `...-Trilogy-addon-win64.zip` and `...-Trilogy-addon-linux-x86_64.tar.gz`). The launcher finds the game by
+  names ending in `-win64.zip` or `-linux-x86_64.tar.gz`, and the old add-on names looked like the game to it; on Linux
+  it could install the add-on instead. The contents and the way to install the add-on did not change.
+
+### Game texts and bug reports
+
+- **German, French and Italian texts:** about 200 corrections of typos, grammar and wrong words in the texts of the USA
+  discs. The Trilogy menu also highlighted the wrong option in a few places, in Spanish too.
+- **Motion prompts** name mouse buttons, arrow keys, the space bar and gamepad inputs in the game's language.
+- **Bug reports (F12)** also include the Trilogy save, in `save_trilogy/`.
+
+### Performance: CPU (Trilogy add-on)
+
+Metroid Prime 3 played from the **Metroid Prime Trilogy** disc now has the three improvements to the recompiled code
+described under v0.1.8 (fewer register saves around calls, fewer register reloads after calls, fewer memory checks).
+It already had the fourth one (graphics commands in batches).
+
+- **A fix found on the way:** the Trilogy disc's code is a different build, and some helper functions that restore
+  registers are at other addresses. The translator now finds those helpers from what they do instead of from where
+  they are in the original Corruption disc. Without this fix, register values would have been wrong right after those
+  helpers ran. The original Corruption disc is not affected: its translated code is byte for byte the same as in v0.1.8.
+- **Checked:** a special verification build compared every skipped register reload with the real value. It ran in a
+  short automatic run and in about 15 minutes of play at native 120 FPS, including the shooting range. It found no differences.
+- The Trilogy menu is unchanged. It is light, and these passes are not worth the risk there.
+
+### Experimental: native 120 FPS
+
+Both problems below happened only with *F1 > Video > Native 120 frames per second*; 60 FPS was never affected, and
+nothing changes at 60.
+
+- **Lingering sparkles.** The particle effects of the game advance in fixed steps of 1/60 s. At 120 they gave the
+  sparks they spawn (for example when a shooting-range target falls) only half of the time they should. Those sparks
+  lived twice as long, and many more effects were alive at the same time, which also cost frames in that room. Now
+  they last as long as at 60.
+- **Targets stuck in mid-air.** Thrown objects such as the shooting-range targets measure their last 8 speeds and stop
+  moving when the average is very low, which normally means they have landed. At 120 those 8 samples covered half
+  the time, so at the top of a throw the average could drop under the limit. The target then stayed in the air until it
+  was shot again or faded out. The speeds are now measured over the same time as at 60.
+- Other known problems of native 120 FPS (some menu and helmet animations run too fast) remain. Reports (F12) of
+  anything that looks wrong at native 120 are very welcome.
+
 ## v0.1.8 - 2026-11-27 - Lighter on the CPU, smoother heavy scenes, bigger panels and full mouse-look range
 
 ### Downloads

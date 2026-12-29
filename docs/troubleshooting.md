@@ -82,7 +82,8 @@ Trilogy*, game ID `R3ME01` (Metroid Prime 3 only). The message names the game ID
 `Corruption_3 Trilogy Menu.exe` and `Corruption_3 Trilogy MP3.exe`, from the Trilogy add-on, which must be in the same folder. The USA disc includes English, Spanish, French, German and Italian (F1 > Language).
 
 **"This disc is Metroid Prime Trilogy (USA). Playing its Metroid Prime 3 needs the Trilogy add-on"**
-The Trilogy executables are a separate download. Get `Corruption_3-PC-vX.Y.Z-Trilogy-addon-win64.zip` of the same
+The Trilogy executables are a separate download. Get `Corruption_3-PC-vX.Y.Z-win64-Trilogy-addon.zip`
+(up to v0.1.8: `Corruption_3-PC-vX.Y.Z-Trilogy-addon-win64.zip`) of the same
 version as your `Corruption_3 PC.exe` (F1 > Info shows it) from the release page and unzip it into the game folder.
 The message names the file that is missing. To play Corruption instead, pick its disc image in the same dialog.
 

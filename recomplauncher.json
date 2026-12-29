@@ -1,0 +1,39 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Corruption_3 PC",
+  "repo": "bonllavier/Corruption_3-PC",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Metroid Prime 3: Corruption (USA) disc image (.iso or .rvz)",
+      "role": "game",
+      "formats": [
+        { "type": "file", "extensions": ["iso", "rvz"] }
+      ],
+      "check": { "ids": ["RM3E01"] }
+    }
+  ],
+  "start": {
+    "program": ["Corruption_3 PC.exe", "Corruption_3 PC"],
+    "args": ["--iso", "{input:game}"]
+  },
+  "folders": {
+    "saves": [{ "path": "{install}/UserData/NAND/title/00010000" }],
+    "logs": [{ "path": "{install}/UserData/Logs" }],
+    "reports": [{ "path": "{install}/UserData/Reports" }]
+  },
+  "saves": [
+    "{install}/UserData/NAND/title/00010000/524d3345",
+    "{install}/UserData/NAND/title/00010000/52334d45"
+  ],
+  "looks": {
+    "allowed": false,
+    "reason": "Corruption_3 PC has its own image effects and an optional built-in ReShade (F1 > Video); a second ReShade next to the executable conflicts with it."
+  },
+  "actions": [
+    { "id": "saves", "label": "Open the saves folder", "open": "saves" },
+    { "id": "logs", "label": "Open the logs folder", "open": "logs" },
+    { "id": "reports", "label": "Open the bug reports folder (F12)", "open": "reports" }
+  ]
+}
